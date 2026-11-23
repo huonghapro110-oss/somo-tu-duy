@@ -449,7 +449,7 @@ const up=e=>{if(P.delete(e.pointerId)&&!P.size)save()};vp.addEventListener('poin
 vp.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.1:.9);apply()},{passive:false});
 /* thao tác */
 function add(parent){const p=byId(parent),c=S.nodes.filter(n=>n.p===parent).length;
-const n={id:++nid,p:parent,x:p.x+300,y:p.y+c*95-40,t:'Ý mới',c:COL[(S.nodes.length)%COL.length],f:'pill'};S.nodes.push(n);sel=n.id;render();pick(n.id);save();txt.focus();txt.select()}
+const n={id:++nid,p:parent,x:p.x+300,y:p.y+c*95-40,t:'Ý mới',c:COL[(S.nodes.length)%COL.length],f:'pill'};S.nodes.push(n);sel=n.id;render();pick(n.id);save();txt.focus({preventScroll:true});txt.select()}
 $('#addc').onclick=()=>add(sel);
 $('#adds').onclick=()=>{const n=byId(sel);add(n.p==null?n.id:n.p)};
 $('#del').onclick=()=>{const n=byId(sel);if(n.p==null)return;const rm=new Set([n.id]);let g=1;while(g){g=0;S.nodes.forEach(x=>{if(rm.has(x.p)&&!rm.has(x.id)){rm.add(x.id);g=1}})}
@@ -924,9 +924,9 @@ a.forEach((v,i)=>{const r=document.createElement('div');r.className='tr';const s
 const b=document.createElement('button');b.textContent='Khôi phục';b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Bấm lại để chắc chắn';return}addVer('Trước khi khôi phục');const d=JSON.parse(v.d);S.nodes=d.nodes;pgReapply();S.rels=d.rels||[];S.bnd=d.bnd||[];S.po=d.po;S.ps=d.ps;S.es=d.es;S.ly=d.ly;S.fnt=d.fnt;nid=Math.max(nid,...S.nodes.map(n=>n.id));sel=R().id;theme(d.thm||'Mặc định');center();render();pick(sel);save();pn.classList.remove('on');toast('Đã khôi phục phiên bản.')};
 const x=document.createElement('button');x.textContent='Xóa';x.onclick=()=>{const l=vers();l.splice(i,1);try{VC=l;persist(VKf(),JSON.stringify(l))}catch(_){}verPanel()};r.append(s,b,x);box.appendChild(r)})}
 /* --- cử chỉ: bấm đúp sửa, nhấn giữ mở menu nút, 3 ngón hoàn tác --- */
-function editN(id){const el=nd.querySelector('.node[data-id="'+id+'"]');if(!el)return;const n=byId(id),s=el.lastElementChild;s.setAttribute('contenteditable','true');s.focus();getSelection().selectAllChildren(s);const t0=Date.now();
-s.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();if(e.shiftKey){try{document.execCommand('insertLineBreak')}catch(_){}}else s.blur()}});s.onblur=()=>{if(Date.now()-t0<450){setTimeout(()=>s.focus(),0);return}n.t=(((typeof s.innerText==='string')?s.innerText:s.textContent)||'').replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n').trim()||'Ý mới';render();pick(id);save()}}
-function ctx(id){const n=byId(id);panel('<h3 style="margin:0 0 8px"></h3><div class="pr" style="margin:0">'+B('cadd','＋ Nhánh con')+B('csib','＋ Cùng cấp')+B('cedt','Sửa chữ')+B('cdup','Nhân bản nhánh')+B('cimp','⭐ Quan trọng')+B('cdn','✅ Hoàn thành')+B('clk','📌 Cố định')+B('cdet','Chi tiết')+B('cdel','Xóa')+'</div><div class="pr">'+COL.map(c=>'<button data-c="'+c+'" aria-label="Màu" style="background:'+c+';width:44px;padding:0;border-radius:50%"></button>').join('')+'</div>');pbx.querySelector('h3').textContent=n.t}
+function editN(id){const el=nd.querySelector('.node[data-id="'+id+'"]');if(!el)return;const n=byId(id),s=el.lastElementChild;s.setAttribute('contenteditable','true');s.focus({preventScroll:true});getSelection().selectAllChildren(s);const t0=Date.now();
+s.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();if(e.shiftKey){try{document.execCommand('insertLineBreak')}catch(_){}}else s.blur()}});s.onblur=()=>{if(Date.now()-t0<450){setTimeout(()=>s.focus({preventScroll:true}),0);return}n.t=(((typeof s.innerText==='string')?s.innerText:s.textContent)||'').replace(/\u00a0/g,' ').replace(/\n{3,}/g,'\n\n').trim()||'Ý mới';render();pick(id);save()}}
+function ctx(id){const n=byId(id);panel('<h3 style="margin:0 0 8px"></h3><div class="pr" style="margin:0">'+B('cadd','＋ Nhánh con')+B('csib','＋ Cùng cấp')+B('cedt','Sửa chữ')+B('cdup','Nhân bản nhánh')+B('cimp','⭐ Quan trọng')+B('cdn','✅ Hoàn thành')+B('clk','📌 Cố định')+B('cdet','Chi tiết')+B('cpar','⛓ Đổi nút cha')+B('cdel','Xóa')+'</div><div class="pr">'+COL.map(c=>'<button data-c="'+c+'" aria-label="Màu" style="background:'+c+';width:44px;padding:0;border-radius:50%"></button>').join('')+'</div>');pbx.querySelector('h3').textContent=n.t}
 pbx.addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){setc(byId(sel),c.dataset.c);pn.classList.remove('on');render();pick(sel);save()}});
 let lpT=null,lpS=null,tapS=null,lastTap={id:0,t:0},t3=0;
 nd.addEventListener('pointerdown',e=>{if(pres||msOn||relFrom!=null)return;const el=e.target.closest('.node');if(!el)return;const id=+el.dataset.id;lpS={x:e.clientX,y:e.clientY};tapS=e.pointerType==='touch'?{id,x:e.clientX,y:e.clientY}:null;clearTimeout(lpT);
@@ -1241,7 +1241,7 @@ const _s10=save;save=function(){_s10();if(!window.__encLock){const m=LIB.find(x=
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&syn().auto)syncAll(true)});
 function synPanel(){const c=syn();panel('<h3 style="margin:0 0 6px">Đồng bộ đám mây</h3><p style="margin:0 0 8px;opacity:.8">Bước 1: dán Project URL và anon public key của Supabase vào hai ô bên dưới. Bước 2: bấm Đăng nhập bằng Google/Gmail. Nút Google chỉ hoạt động sau khi cấu hình Google Provider trong Supabase.</p><input id="sy1" placeholder="Project URL (https://xxxx.supabase.co)" style="width:100%"><input id="sy2" placeholder="Khóa anon public" style="width:100%;margin-top:8px"><div class="pr"><button id="syGoogle" style="flex:1 1 100%;background:#2f7f6f;color:white;border-color:#2f7f6f">Đăng nhập bằng Google / Gmail</button></div><p style="margin:7px 0 2px;opacity:.7;font-size:12px">Hoặc dùng email và mật khẩu riêng của ứng dụng:</p><div class="pr"><input id="sy3" type="email" placeholder="Email" style="flex:1 1 150px"><input id="sy4" type="password" placeholder="Mật khẩu ứng dụng" style="flex:1 1 150px"></div><div class="pr"><button id="sy5">Đăng nhập email</button><button id="sy6">Đăng ký email</button><button id="sy7">Đăng xuất</button></div><label style="display:block;margin-top:10px"><input type="checkbox" id="sy8"> Tự đồng bộ khi chỉnh sửa và khi mở app</label><div class="pr"><button id="sy9">Đồng bộ ngay</button></div><p id="syst" style="opacity:.85"></p><p id="syhelp" style="opacity:.7;font-size:12px;word-break:break-all"></p>');
 $('#sy1').value=c.url||'';$('#sy2').value=c.key||'';$('#sy3').value=c.email||'';$('#sy8').checked=!!c.auto;const st=()=>{const d=syn();$('#syst').textContent=d.token?'Đã đăng nhập: '+d.email+(d.last?' · đồng bộ lần cuối '+new Date(d.last).toLocaleString('vi-VN'):''):'Chưa đăng nhập.'};st();
-const showHelp=()=>{const u=cleanUrl($('#sy1').value);$('#syhelp').innerHTML='Khai báo trong Supabase (URL Configuration, cả Site URL và Redirect URLs):<br><b>'+appRedirect()+'</b>'+(u?'<br>Google Cloud, Authorized redirect URI:<br><b>'+u+'/auth/v1/callback</b>':'')+'<br>Phiên bản app: V26'};showHelp();$('#sy1').addEventListener('input',showHelp);
+const showHelp=()=>{const u=cleanUrl($('#sy1').value);$('#syhelp').innerHTML='Khai báo trong Supabase (URL Configuration, cả Site URL và Redirect URLs):<br><b>'+appRedirect()+'</b>'+(u?'<br>Google Cloud, Authorized redirect URI:<br><b>'+u+'/auth/v1/callback</b>':'')+'<br>Phiên bản app: V27.1'};showHelp();$('#sy1').addEventListener('input',showHelp);
 const save2=()=>{const u=cleanUrl($('#sy1').value),k=cleanKey($('#sy2').value);$('#sy1').value=u;$('#sy2').value=k;synSet({...syn(),url:u,key:k,auto:$('#sy8').checked})};
 const go=async k=>{save2();try{const ok=await sauth(k,$('#sy3').value.trim(),$('#sy4').value);$('#syst').textContent=ok?'Thành công.':'Đăng ký xong. Hãy xác nhận email rồi đăng nhập (hoặc tắt "Confirm email" trong Supabase).';if(ok){st();syncAll()}}catch(e){$('#syst').textContent=e.message}};
 $('#syGoogle').onclick=async()=>{save2();$('#syst').textContent='Đang kiểm tra Supabase…';try{await googleLogin()}catch(e){$('#syst').textContent=e.message;toast(e.message);if(!syn().url)$('#sy1').focus();else if(!syn().key)$('#sy2').focus()}};
@@ -1348,7 +1348,7 @@ if(syn().auto)setTimeout(()=>syncAll(true),2500);
 /* ===== V26: xuống dòng, dán ảnh, nối/tháo dây, cố định khung, thứ tự trình chiếu ===== */
 (()=>{const s=document.createElement('style');s.textContent=
 '.node>div{white-space:pre-line}textarea#txt{padding:13px 14px!important;line-height:1.35;resize:none;overflow-y:auto;height:52px;font-family:inherit;font-size:16px}'+
-'.zb{max-height:calc(100% - 90px);max-width:calc(100% - 20px);overflow:auto;scrollbar-width:none}.zb::-webkit-scrollbar{display:none}.zb button.on{background:var(--accent,#2f7f6f)!important;color:#fff!important}'+
+'.zb{overflow:visible}.zb button{direction:ltr}.zb button.on{background:var(--accent,#2f7f6f)!important;color:#fff!important}'+
 'body.cut #ed .rlh{pointer-events:stroke;cursor:pointer}body.cut #ed .rlh:hover{stroke:#ff3b30;stroke-opacity:.45}'+
 '.node[data-po]::before{content:attr(data-po);position:absolute;top:-12px;left:-12px;min-width:24px;height:24px;border-radius:12px;background:#ffd60a;color:#000;font:800 13px/24px system-ui;text-align:center;z-index:3;box-shadow:0 1px 4px #0006}'+
 '#poBar{position:fixed;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));z-index:60;display:none;gap:8px;align-items:center;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:16px;padding:8px 10px;box-shadow:0 6px 20px #0005;font:600 14px system-ui;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 16px)}#poBar button{min-height:40px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit;padding:0 10px}'+
@@ -1383,14 +1383,19 @@ function pinUi(){const b=$('#rpin'),n=byId(sel);if(b)b.classList.toggle('on',!!(
 function relToggle(){if(relFrom!=null){relFrom=null;relUi();toast('Đã hủy nối dây.');return}if(cutOn)cutExit();if(poSeq)poCancel(true);const n=byId(sel);if(!n)return;relFrom=sel;relUi();toast('Nối dây từ «'+shT(n.t)+'»: chạm nút đích. Bấm 🔗 lần nữa để hủy.')}
 function cutExit(){cutOn=false;document.body.classList.remove('cut');relUi()}
 function relRemove(i){const q=S.rels[i];if(!q)return;const a=byId(q.a),b=byId(q.b);S.rels.splice(i,1);render();pick(sel);save();toast('Đã tháo dây '+shT(a&&a.t)+' → '+shT(b&&b.t)+'.')}
-function cutPanel(){const rs=S.rels.map((q,i)=>({q,i,a:byId(q.a),b:byId(q.b)})).filter(x=>x.a&&x.b);
- if(!rs.length){pn.classList.remove('on');toast('Chưa có dây nối quan hệ nào để tháo.');return}
- const mine=rs.filter(x=>x.q.a===sel||x.q.b===sel),list=mine.length?mine:rs,sn=byId(sel);
- panel('<h3 style="margin:0 0 6px">✂ Tháo dây</h3><p style="margin:0 0 8px;opacity:.8">'+(mine.length?'Dây nối của nút «'+esc(shT(sn&&sn.t))+'»:':'Nút đang chọn chưa có dây. Tất cả dây nối:')+'</p>'+
+function cutPanel(){const n=byId(sel),par=n&&n.p!=null?byId(n.p):null;
+ const rs=S.rels.map((q,i)=>({q,i,a:byId(q.a),b:byId(q.b)})).filter(x=>x.a&&x.b);
+ if(!par&&!rs.length){pn.classList.remove('on');toast('Chưa có dây nào để tháo: nút gốc không có nút cha và chưa có dây quan hệ.');return}
+ const mine=rs.filter(x=>x.q.a===sel||x.q.b===sel),list=mine.length?mine:rs;
+ let h='<h3 style="margin:0 0 6px">✂ Tháo dây</h3>';
+ if(par)h+='<p style="margin:0 0 8px"><b>Dây cha–con:</b> «'+esc(shT(n.t))+'» đang gắn vào «'+esc(shT(par.t))+'». Tháo ra thì nội dung và các nhánh con của nút vẫn còn nguyên.</p><div class="pr"><button id="parRe">🔁 Tháo và gắn vào nút cha khác</button><button id="parRoot">Tháo về nút gốc</button></div>';
+ if(rs.length)h+='<p style="margin:12px 0 8px"><b>Dây quan hệ</b> '+(mine.length?'của nút «'+esc(shT(n&&n.t))+'»:':'(nút đang chọn chưa có dây quan hệ, đây là tất cả):')+'</p>'+
   list.map(x=>'<div class="pr" style="align-items:center;margin:4px 0"><span style="flex:1 1 170px;overflow-wrap:anywhere">'+esc(shT(x.a.t))+' → '+esc(shT(x.b.t))+' · '+esc(x.q.l||(RT[x.q.t||0]||RT[0])[0])+'</span><button data-cut="'+x.i+'">✂ Tháo</button></div>').join('')+
-  '<div class="pr"><button id="cutDirect">Chạm vào dây trên sơ đồ để tháo</button></div>');
+  '<div class="pr"><button id="cutDirect">Chạm vào dây quan hệ trên sơ đồ để tháo</button></div>';
+ panel(h);
+ if(par){$('#parRe').onclick=()=>{pn.classList.remove('on');parStart(sel)};$('#parRoot').onclick=()=>{pn.classList.remove('on');parAttach(sel,R().id)}}
  pbx.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>{relRemove(+b.dataset.cut);cutPanel()});
- $('#cutDirect').onclick=()=>{pn.classList.remove('on');cutOn=true;document.body.classList.add('cut');relUi();toast('Chạm vào dây để tháo. Bấm ✂ lần nữa để thoát.')}}
+ const cd=$('#cutDirect');if(cd)cd.onclick=()=>{pn.classList.remove('on');cutOn=true;document.body.classList.add('cut');relUi();toast('Chạm vào dây quan hệ để tháo. Bấm ✂ lần nữa để thoát.')}}
 $('#rlk').onclick=relToggle;
 $('#rcut').onclick=()=>{if(cutOn){cutExit();toast('Đã thoát chế độ tháo dây.');return}if(relFrom!=null){relFrom=null;relUi()}cutPanel()};
 $('#rpin').onclick=()=>{const n=byId(sel);if(!n)return;if(n.lock)delete n.lock;else n.lock=true;render();pick(sel);save();toast(n.lock?'Đã cố định «'+shT(n.t)+'»: không kéo, không xóa, không đổi cỡ khung, không bị xếp lại.':'Đã bỏ cố định.')};
@@ -1428,6 +1433,63 @@ $('#poUndo').onclick=()=>{if(poSeq&&poSeq.length){poSeq.pop();markPo()}};$('#poD
 nd.addEventListener('pointerdown',e=>{if(!poSeq)return;const el=e.target.closest('.node');if(!el)return;e.stopPropagation();e.preventDefault();const id=+el.dataset.id,i=poSeq.indexOf(id);if(i>=0)poSeq.splice(i,1);else poSeq.push(id);markPo()},true);
 Object.assign(ACT,{presOrd:presOrdPanel});
 txtFit();relUi();pinUi();
+
+/* ===== V27: tháo dây cha–con và gắn lại vào nút cha khác (giữ nguyên nội dung và nhánh con) ===== */
+(()=>{const s=document.createElement('style');s.textContent='.node.rpn{outline:3px dashed #ffd60a;outline-offset:5px}#parBar{position:fixed;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));z-index:60;display:none;gap:8px;align-items:center;background:var(--card);color:var(--fg);border:1px solid #ffd60a;border-radius:16px;padding:8px 10px;box-shadow:0 6px 20px #0005;font:600 14px system-ui;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 16px)}#parBar button{min-height:40px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit;padding:0 10px}.pres #parBar{display:none!important}';document.head.appendChild(s)})();
+let rpId=null;
+const parBar=document.createElement('div');parBar.id='parBar';parBar.innerHTML='<span id="rpT"></span><button id="rpRoot">Tháo về nút gốc</button><button id="rpCancel">Hủy</button>';document.body.appendChild(parBar);
+function markRp(){nd.querySelectorAll('.node').forEach(e=>e.classList.toggle('rpn',rpId!=null&&+e.dataset.id===rpId))}
+function parStart(id){const n=byId(id);if(!n)return;
+ if(n.p==null){toast('Nút gốc không có nút cha để tháo.');return}
+ if(n.lock){toast('Nút đang cố định 📌. Bỏ cố định trước khi đổi nút cha.');return}
+ if(cutOn)cutExit();relFrom=null;if(poSeq)poCancel(true);relUi();
+ rpId=id;markRp();parBar.style.display='flex';
+ $('#rpT').textContent='Đổi nút cha cho «'+shT(n.t)+'» (đang gắn vào «'+shT((byId(n.p)||{}).t)+'»): chạm nút cha mới';
+ toast('Chạm nút cha mới. Nội dung và các nhánh con của «'+shT(n.t)+'» được giữ nguyên.')}
+function parEnd(msg){rpId=null;parBar.style.display='none';markRp();if(msg)toast(msg)}
+function parAttach(x,tid){const n=byId(x),T=byId(tid);if(!n||!T)return false;
+ if(n.lock){toast('Nút đang cố định 📌. Bỏ cố định trước khi đổi nút cha.');return false}
+ if(tid===x){toast('Không thể gắn nút vào chính nó.');return false}
+ const sub=desc(x);
+ if(sub.some(k=>k.id===tid)){toast('Không thể gắn vào nhánh con của chính nó (sẽ tạo vòng).');return false}
+ if(n.p===tid){toast('«'+shT(n.t)+'» đã nằm dưới «'+shT(T.t)+'» rồi.');return false}
+ const c=kidsOf(tid).length,dx=(T.x+300)-n.x,dy=(T.y+c*95-40)-n.y,all=[n,...sub],set=new Set(all);
+ all.forEach(k=>{k.x+=dx;k.y+=dy});
+ n.p=tid;delete T.col;
+ S.nodes=S.nodes.filter(k=>!set.has(k)).concat(all);
+ render();pick(x);save();
+ toast('Đã gắn «'+shT(n.t)+'» vào «'+shT(T.t)+'»'+(sub.length?' cùng '+sub.length+' nút con':'')+'. Bấm ↶ để hoàn tác.');return true}
+nd.addEventListener('pointerdown',e=>{if(rpId==null)return;const el=e.target.closest('.node');if(!el)return;e.stopPropagation();e.preventDefault();if(parAttach(rpId,+el.dataset.id))parEnd()},true);
+vp.addEventListener('pointerdown',e=>{if(rpId==null)return;if(e.target.closest&&e.target.closest('.node,.zb,#parBar'))return;parEnd('Đã hủy. Dây cũ vẫn giữ nguyên.')},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&rpId!=null)parEnd('Đã hủy. Dây cũ vẫn giữ nguyên.')},true);
+$('#rpRoot').onclick=()=>{const id=rpId;if(id==null)return;if(parAttach(id,R().id))parEnd()};
+$('#rpCancel').onclick=()=>parEnd('Đã hủy. Dây cũ vẫn giữ nguyên.');
+const _r27=render;render=function(){_r27();if(rpId!=null)markRp()};
+Object.assign(ACT,{cpar(){parStart(sel)}});
+
+/* ===== V27.1: cột nút bên phải không bị "trôi" ===== */
+(()=>{const s=document.createElement('style');s.textContent='#vp,#app{overflow:hidden;overflow:clip}';document.head.appendChild(s)})();
+/* vùng sơ đồ không bao giờ được phép cuộn (trình duyệt hay tự cuộn khi focus/chọn chữ, kéo theo cả cột nút) */
+(()=>{const lock=el=>{if(!el)return;el.addEventListener('scroll',()=>{if(el.scrollTop||el.scrollLeft){el.scrollTop=0;el.scrollLeft=0}},{passive:true})};
+ lock(vp);lock(document.getElementById('app'));lock(document.body);lock(document.documentElement);
+ addEventListener('scroll',()=>{if(window.scrollX||window.scrollY)window.scrollTo(0,0)},{passive:true})})();
+/* cột nút luôn hiện đủ: thiếu chỗ thì xếp thêm cột (hoặc hàng) thay vì cuộn hay tràn ra ngoài */
+function fitZb(){const z=document.querySelector('.zb');if(!z)return;const bs=[...z.children];if(!bs.length)return;
+ const H=vp.clientHeight,W=vp.clientWidth;if(!H||!W)return;
+ const cs=getComputedStyle(z),row=cs.flexDirection==='row',b0=bs[0],
+  bw=parseFloat(getComputedStyle(b0).width)||b0.offsetWidth||42,bh=parseFloat(getComputedStyle(b0).height)||b0.offsetHeight||42,
+  gap=parseFloat(cs.rowGap||cs.gap)||7;
+ if(row){const L=W-24,per=Math.max(3,Math.floor((L+gap)/(bw+gap)));
+  if(per>=bs.length){z.style.display='';z.style.gridTemplateColumns='';z.style.direction='';return}
+  z.style.display='grid';z.style.gridAutoFlow='row';z.style.gridTemplateColumns='repeat('+per+',auto)';z.style.gridTemplateRows='';z.style.direction=''}
+ else{const L=H-12-64,per=Math.max(3,Math.floor((L+gap)/(bh+gap)));
+  if(per>=bs.length){z.style.display='';z.style.gridAutoFlow='';z.style.gridTemplateRows='';z.style.direction='';return}
+  z.style.display='grid';z.style.gridAutoFlow='column';z.style.gridTemplateRows='repeat('+per+',auto)';z.style.gridTemplateColumns='';z.style.direction='rtl'}}
+let zbRaf=0;const zbFit=()=>{cancelAnimationFrame(zbRaf);zbRaf=requestAnimationFrame(fitZb)};
+addEventListener('resize',zbFit);addEventListener('orientationchange',zbFit);
+try{new ResizeObserver(zbFit).observe(vp)}catch(_){}
+const _dt=document.getElementById('dockToggle');if(_dt)_dt.addEventListener('click',()=>setTimeout(zbFit,350));
+setTimeout(fitZb,0);setTimeout(fitZb,800);
 </script>
 
 
