@@ -347,11 +347,25 @@ html,body{width:100%;max-width:100%;overflow:hidden}
 #readCurrent{overflow-wrap:anywhere}
 #readControls button:disabled{opacity:.5;cursor:not-allowed}
 
-</style></head><body><div id="app"><div id="vp"><div id="bgi"></div><div id="world"><svg id="ed"></svg><div id="nd"></div></div><div class="zb"><button id="qa" aria-label="Thêm nhánh con">＋</button><button id="qu" aria-label="Hoàn tác">↶</button><button id="qr" aria-label="Làm lại">↷</button><button id="rlk" aria-label="Nối dây quan hệ" title="Nối dây">🔗</button><button id="rcut" aria-label="Tháo dây" title="Tháo dây">✂</button><button id="rpin" aria-label="Cố định khung của nút" title="Cố định khung">📌</button><button id="z1" aria-label="Phóng to">＋</button><button id="z2" aria-label="Thu nhỏ">－</button><button id="z3" aria-label="Chữ lớn hơn">A+</button><button id="z4" aria-label="Chữ nhỏ hơn">A−</button><button id="fitAll" aria-label="Xem toàn bộ sơ đồ" title="Xem toàn bộ sơ đồ">◎</button></div><div id="hint">Kéo nền để di chuyển · chụm hai ngón để thu phóng</div></div><div id="dock"><button id="dockToggle" type="button" aria-expanded="true" aria-controls="tabs pa pb pc pd pe"><span class="dockToggleIcon">⌄</span><span class="dockToggleText">Thu gọn bảng điều khiển · Xem toàn bộ sơ đồ</span></button><div id="tabs" role="tablist" aria-label="Công cụ chỉnh sửa"><button class="on" data-p="pa" role="tab">✦<span>Nút</span></button><button data-p="pb" role="tab">▣<span>Kiểu</span></button><button data-p="pc" role="tab">◉<span>Nền</span></button><button data-p="pd" role="tab">✓<span>Học</span></button><button data-p="pe" role="tab">•••<span>Thêm</span></button></div><div class="pane" id="pa"><textarea id="txt" class="wide" rows="1" placeholder="Nội dung nút (Enter = xuống dòng)" aria-label="Nội dung nút"></textarea><button class="mic" id="mic1">🎤 Nói vào nút</button><button class="mic" id="mic2">🎤 Nói nhánh con</button><button class="mic wide" id="mic3">🎤 Nói cả đoạn → sơ đồ</button><div id="sws" class="wide"></div><button id="addc">＋ Nhánh con</button><button id="adds">＋ Cùng cấp</button><button id="del">Xóa nút</button><button id="lay">Sắp xếp lại</button><button id="ctr" class="wide">Căn giữa sơ đồ</button></div><div class="pane" id="pb" hidden><select id="fr" class="wide"><option value="pill">Khung: Viên thuốc</option><option value="box">Khung: Chữ nhật</option><option value="circle">Khung: Ảnh tròn</option><option value="polaroid">Khung: Polaroid</option><option value="frame">Khung: Tranh</option><option value="cover">Ảnh làm nền nút</option><option value="text">Chỉ chữ</option><option value="proc">Hộp (lưu đồ)</option><option value="dec">Hình thoi (quyết định)</option><option value="term">Bầu dục (bắt đầu/kết thúc)</option></select><label class="b">Chèn ảnh vào nút<input type="file" id="fin" accept="image/*" hidden></label><button id="pimg">📋 Dán ảnh (Ctrl+V)</button><button id="rmi">Bỏ ảnh nút</button><button id="kb1">Khung to hơn</button><button id="kb2">Khung nhỏ hơn</button></div><div class="pane" id="pc" hidden><label class="b wide">Chọn ảnh nền<input type="file" id="fbg" accept="image/*" hidden></label><label class="wide">Độ đậm ảnh nền <input type="range" id="op" min="0.1" max="1" step="0.05"></label><button id="rmb" class="wide">Bỏ ảnh nền</button></div><div class="pane" id="pd" hidden><button id="undo">Hoàn tác</button><button id="redo">Làm lại</button><button id="col">Thu gọn / mở nhánh</button><button id="quiz">Chế độ ôn tập</button><select id="em" class="wide"><option value="">Biểu tượng cho nút…</option><option value="⭐">⭐</option><option value="❗">❗</option><option value="✅">✅</option><option value="💡">💡</option><option value="❓">❓</option><option value="📌">📌</option><option value="❤️">❤️</option><option value="⚠️">⚠️</option><option value="🔥">🔥</option><option value="🎯">🎯</option><option value="📚">📚</option><option value="🧠">🧠</option><option value="🚀">🚀</option><option value="💬">💬</option><option value="📅">📅</option><option value="💰">💰</option><option value="🌱">🌱</option><option value="🏁">🏁</option><option value="👍">👍</option><option value="🎨">🎨</option><option value="x">Bỏ biểu tượng</option></select><select id="th" class="wide"><option value="">Đổi bảng màu…</option><option>Rừng xanh</option><option>Biển</option><option>Hoàng hôn</option><option>Giấy mực</option></select><select id="tp" class="wide"><option value="">Tạo từ mẫu…</option><option>Sơ đồ trống</option><option>Kế hoạch dự án</option><option>Ôn thi</option><option>SWOT</option></select><button id="exj">Lưu file .json</button><label class="b">Mở file .json<input type="file" id="fjs" accept=".json,application/json" hidden></label><button id="exp" class="wide">Xuất ảnh PNG</button></div><div class="pane" id="pe" hidden><button id="imp">⭐ Quan trọng</button><button id="dn">✅ Hoàn thành</button><button id="lk">🔒 Khóa nút</button><button id="dup">Nhân bản nhánh</button><button id="cp">Sao chép nhánh</button><button id="ps">Dán nhánh</button><input id="sq" class="wide" placeholder="Tìm nút…" aria-label="Tìm nút"><button id="sqn" class="wide">Tìm tiếp</button><button id="ol">Dàn ý, nhập văn bản</button><button id="td">Việc cần làm</button><button id="ln" class="wide">Ôn tập thông minh</button></div></div></div><button id="readFab" type="button">🔊 Đọc / 🎙 Ghi văn bản</button>
+</style></head><body><div id="app"><div id="vp"><div id="bgi"></div><div id="world"><svg id="ed"></svg><div id="nd"></div></div><div class="zb"><button id="qa" aria-label="Thêm nhánh con">＋</button><button id="qu" aria-label="Hoàn tác">↶</button><button id="qr" aria-label="Làm lại">↷</button><button id="rlk" aria-label="Nối dây quan hệ" title="Nối dây">🔗</button><button id="rcut" aria-label="Tháo dây" title="Tháo dây">✂</button><button id="rpin" aria-label="Cố định khung của nút" title="Cố định khung">📌</button><button id="z1" aria-label="Phóng to">＋</button><button id="z2" aria-label="Thu nhỏ">－</button><button id="z3" aria-label="Chữ lớn hơn">A+</button><button id="z4" aria-label="Chữ nhỏ hơn">A−</button><button id="fitAll" aria-label="Xem toàn bộ sơ đồ" title="Xem toàn bộ sơ đồ">◎</button></div><div id="hint">Kéo nền để di chuyển · chụm hai ngón để thu phóng</div></div><div id="dock"><button id="dockToggle" type="button" aria-expanded="true" aria-controls="tabs pa pb pc pd pe"><span class="dockToggleIcon">⌄</span><span class="dockToggleText">Thu gọn bảng điều khiển · Xem toàn bộ sơ đồ</span></button><div id="tabs" role="tablist" aria-label="Công cụ chỉnh sửa"><button class="on" data-p="pa" role="tab">✦<span>Nút</span></button><button data-p="pb" role="tab">▣<span>Kiểu</span></button><button data-p="pc" role="tab">◉<span>Nền</span></button><button data-p="pd" role="tab">✓<span>Học</span></button><button data-p="pe" role="tab">•••<span>Thêm</span></button></div><div class="pane" id="pa"><textarea id="txt" class="wide" rows="1" placeholder="Nội dung nút (Enter = xuống dòng)" aria-label="Nội dung nút"></textarea><button class="mic" id="mic1">🎤 Nói vào nút</button><button class="mic" id="mic2">🎤 Nói nhánh con</button><button class="mic wide" id="mic3">🎤 Nói cả đoạn → sơ đồ</button><div id="sws" class="wide"></div><button id="addc">＋ Nhánh con</button><button id="adds">＋ Cùng cấp</button><button id="del">Xóa nút</button><button id="lay">Sắp xếp lại</button><button id="ctr" class="wide">Căn giữa sơ đồ</button></div><div class="pane" id="pb" hidden><select id="fr" class="wide"><option value="pill">Khung: Viên thuốc</option><option value="box">Khung: Chữ nhật</option><option value="circle">Khung: Ảnh tròn</option><option value="polaroid">Khung: Polaroid</option><option value="frame">Khung: Tranh</option><option value="cover">Ảnh làm nền nút</option><option value="text">Chỉ chữ</option><option value="proc">Hộp (lưu đồ)</option><option value="dec">Hình thoi (quyết định)</option><option value="term">Bầu dục (bắt đầu/kết thúc)</option></select><label class="b">Chèn ảnh vào nút<input type="file" id="fin" accept="image/*" hidden></label><button id="pimg">📋 Dán ảnh (Ctrl+V)</button><button id="rmi">Bỏ ảnh nút</button><button id="kb1">Khung to hơn</button><button id="kb2">Khung nhỏ hơn</button></div><div class="pane" id="pc" hidden><label class="b wide">Chọn ảnh nền<input type="file" id="fbg" accept="image/*" hidden></label><label class="wide">Độ đậm ảnh nền <input type="range" id="op" min="0.1" max="1" step="0.05"></label><button id="rmb" class="wide">Bỏ ảnh nền</button></div><div class="pane" id="pd" hidden><button id="undo">Hoàn tác</button><button id="redo">Làm lại</button><button id="col">Thu gọn / mở nhánh</button><button id="quiz">Chế độ ôn tập</button><select id="em" class="wide"><option value="">Biểu tượng cho nút…</option><option value="⭐">⭐</option><option value="❗">❗</option><option value="✅">✅</option><option value="💡">💡</option><option value="❓">❓</option><option value="📌">📌</option><option value="❤️">❤️</option><option value="⚠️">⚠️</option><option value="🔥">🔥</option><option value="🎯">🎯</option><option value="📚">📚</option><option value="🧠">🧠</option><option value="🚀">🚀</option><option value="💬">💬</option><option value="📅">📅</option><option value="💰">💰</option><option value="🌱">🌱</option><option value="🏁">🏁</option><option value="👍">👍</option><option value="🎨">🎨</option><option value="x">Bỏ biểu tượng</option></select><select id="th" class="wide"><option value="">Đổi bảng màu…</option><option>Rừng xanh</option><option>Biển</option><option>Hoàng hôn</option><option>Giấy mực</option></select><select id="tp" class="wide"><option value="">Tạo từ mẫu…</option><option>Sơ đồ trống</option><option>Kế hoạch dự án</option><option>Ôn thi</option><option>SWOT</option></select><button id="exj">Lưu file .json</button><label class="b">Mở file .json<input type="file" id="fjs" accept=".json,application/json" hidden></label><button id="exp" class="wide">Xuất ảnh PNG</button></div><div class="pane" id="pe" hidden><button id="imp">⭐ Quan trọng</button><button id="dn">✅ Hoàn thành</button><button id="lk">🔒 Khóa nút</button><button id="dup">Nhân bản nhánh</button><button id="cp">Sao chép nhánh</button><button id="ps">Dán nhánh</button><input id="sq" class="wide" placeholder="Tìm nút…" aria-label="Tìm nút"><button id="sqn" class="wide">Tìm tiếp</button><button id="ol">Dàn ý, nhập văn bản</button><button id="td">Việc cần làm</button><button id="ln" class="wide">Ôn tập thông minh</button><button id="gt" class="wide">🚪 Cổng học khi mở app</button></div></div></div><button id="readFab" type="button">🔊 Đọc / 🎙 Ghi văn bản</button>
 <div id="readPanel" aria-modal="true" role="dialog" aria-label="Đọc và ghi văn bản">
  <section id="readCard">
   <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2>🔊 Đọc & 🎙 Ghi giọng nói thành văn bản</h2><button id="readClose" type="button">Đóng ✕</button></div>
   <p class="readHelp">Bạn tự tạo và nhập các mục cha, mục con trên sơ đồ. Hai nút bên dưới sẽ đọc trực tiếp nội dung Minimap, không tạo sẵn chủ đề và không sửa ô văn bản của bạn.</p>
+  <div id="rdBox">
+   <h3>🎯 Đọc các ô đã chọn (danh sách phát)</h3>
+   <p class="readHelp">Chọn những ô muốn nghe (ví dụ ô “Khái niệm” của từng mục). App đọc xong ô này mới sang ô kế tiếp.</p>
+   <div class="rdBtns"><button id="rdPick" type="button">👆 Chọn ô trên sơ đồ</button><button id="rdSame" type="button">＋ Thêm các ô cùng tên với ô đang chọn</button><button id="rdLvl" type="button">＋ Thêm các ô cùng cấp</button><button id="rdClear" type="button">🗑 Xóa danh sách</button></div>
+   <div id="rdList"></div>
+   <label><input type="checkbox" id="rdKids" checked> Đọc kèm các nhánh con của ô (nội dung khái niệm nằm trong nhánh con)</label>
+   <label><input type="checkbox" id="rdPar"> Đọc tên mục cha trước mỗi ô</label>
+   <label><input type="checkbox" id="rdLoop"> Lặp lại danh sách</label>
+   <label>Nghỉ giữa các ô: <select id="rdGap"><option value="0.5">0,5 giây</option><option value="1" selected>1 giây</option><option value="2">2 giây</option><option value="3">3 giây</option></select></label>
+   <label><input type="checkbox" id="rdWake"> Giữ màn hình sáng khi đang đọc</label>
+   <div class="rdBtns"><button id="rdPlay" type="button">▶ Phát danh sách</button><button id="rdPrev" type="button">⏮ Ô trước</button><button id="rdPauseB" type="button">⏸ Tạm dừng</button><button id="rdNext" type="button">⏭ Ô kế</button><button id="rdStopB" type="button">⏹ Dừng</button></div>
+   <div id="rdNow" class="readHelp" aria-live="polite">Chưa phát.</div>
+   <p class="readHelp">Đọc dưới nền: khi bấm Phát, app phát âm thanh im lặng và hiện nút điều khiển ở thanh thông báo/màn hình khóa để trình duyệt giữ giọng đọc chạy khi bạn chuyển app hoặc tắt màn hình. Mức hỗ trợ phụ thuộc điện thoại và trình duyệt (iPhone thường vẫn dừng khi khóa màn hình). Nếu bị ngắt, hãy bật “Giữ màn hình sáng”.</p>
+  </div>
   <div id="mapReadControls" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0">
    <button id="mapReadAll" type="button">🔊 Đọc toàn bộ Minimap</button>
    <button id="mapReadSelected" type="button">🎧 Đọc mục đang chọn + nhánh con</button>
@@ -372,7 +386,7 @@ html,body{width:100%;max-width:100%;overflow:hidden}
   <div id="readStatus" role="status" aria-live="polite">Sẵn sàng. Cho phép trình duyệt sử dụng micro khi được hỏi.</div>
  </section>
 </div>
-<script>
+<script>window.__bootQs=location.search||'';window.__bootHash=location.hash||'';
 const $=s=>document.querySelector(s),vp=$('#vp'),world=$('#world'),nd=$('#nd'),ed=$('#ed'),txt=$('#txt'),fr=$('#fr');
 const COL=['#2f7f6f','#d1495b','#edae49','#3d5a80','#7b4fa3','#e07a3f'];let KEY='somo-tu-duy-android';
 window.__enc=false;try{window.__enc=localStorage.getItem('somo-enc')==='1';const c=localStorage.getItem('somo-cur'),L=JSON.parse(localStorage.getItem('somo-lib')||'[]'),m=L.find(x=>x.id===c);if(m)KEY=m.key}catch(e){}
@@ -590,10 +604,10 @@ addEventListener('keydown',e=>{const t=e.target;if(t===txt||t.isContentEditable|
 /* lưu, mở, xuất ảnh */
 async function saveFile(name,data){const d=window.claude?await window.claude.use('downloads'):null;if(!d){const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Đã tải '+name);return}
 try{await d.save({filename:name,data});toast('Đã lưu '+name)}catch(e){if(e&&e.code!=='declined')toast('Không lưu được file ('+((e&&e.code)||'lỗi')+')')}}
-$('#exj').onclick=()=>saveFile('so-do-tu-duy.json',new Blob([JSON.stringify({nodes:S.nodes,bg:S.bg,op:S.op,rels:S.rels||[],bnd:S.bnd||[],po:S.po,ps:S.ps,thm:S.thm,es:S.es,ly:S.ly,fnt:S.fnt})],{type:'application/json'}));
+$('#exj').onclick=()=>saveFile('so-do-tu-duy.json',new Blob([JSON.stringify({nodes:S.nodes,bg:S.bg,op:S.op,rels:S.rels||[],bnd:S.bnd||[],po:S.po,ps:S.ps,rd:S.rd,thm:S.thm,es:S.es,ly:S.ly,fnt:S.fnt})],{type:'application/json'}));
 $('#fjs').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());
 if(!Array.isArray(d.nodes)||!d.nodes.length||!d.nodes.every(n=>n&&typeof n.id==='number'&&typeof n.t==='string'))throw 0;
-S.nodes=d.nodes;S.bg=d.bg||null;S.op=d.op||.5;S.rels=d.rels||[];S.bnd=d.bnd||[];S.po=d.po;S.ps=d.ps;S.es=d.es;S.ly=d.ly;S.fnt=d.fnt;theme(d.thm||'Mặc định');nid=Math.max(...S.nodes.map(n=>n.id));sel=(S.nodes.find(n=>n.p==null)||S.nodes[0]).id;center();bgApply();render();pick(sel);save();toast('Đã mở sơ đồ.')}catch(_){toast('File không đúng định dạng sơ đồ.')}};
+S.nodes=d.nodes;S.bg=d.bg||null;S.op=d.op||.5;S.rels=d.rels||[];S.bnd=d.bnd||[];S.po=d.po;S.ps=d.ps;S.rd=d.rd;S.es=d.es;S.ly=d.ly;S.fnt=d.fnt;theme(d.thm||'Mặc định');nid=Math.max(...S.nodes.map(n=>n.id));sel=(S.nodes.find(n=>n.p==null)||S.nodes[0]).id;center();bgApply();render();pick(sel);save();toast('Đã mở sơ đồ.')}catch(_){toast('File không đúng định dạng sơ đồ.')}};
 const load=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});
 function cov(g,i,x,y,w,h){const k=Math.max(w/i.width,h/i.height),sw=w/k,sh=h/k;g.drawImage(i,(i.width-sw)/2,(i.height-sh)/2,sw,sh,x,y,w,h)}
 function wrapT(g,t,mw){const L=[];String(t).split('\n').forEach(par=>{let l='';par.split(/\s+/).forEach(w=>{const q=l?l+' '+w:w;if(g.measureText(q).width>mw&&l){L.push(l);l=w}else l=q});L.push(l)});return L}
@@ -859,7 +873,7 @@ theme(S.thm||'Mặc định');render();pick(sel);
 
 /* ===== v8: trình chiếu, Zen, xuất/nhập, PIN, phiên bản, cử chỉ, nhắc việc ===== */
 const R=()=>S.nodes.find(n=>n.p==null),nameOf=()=>(R().t.replace(/[^\p{L}\p{N}]+/g,'-').replace(/^-|-$/g,'').slice(0,30))||'so-do',xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const pack=()=>JSON.stringify({nodes:S.nodes,bg:S.bg,op:S.op,rels:S.rels||[],bnd:S.bnd||[],po:S.po,ps:S.ps,thm:S.thm,es:S.es,ly:S.ly,fnt:S.fnt});
+const pack=()=>JSON.stringify({nodes:S.nodes,bg:S.bg,op:S.op,rels:S.rels||[],bnd:S.bnd||[],po:S.po,ps:S.ps,rd:S.rd,thm:S.thm,es:S.es,ly:S.ly,fnt:S.fnt});
 const outTxt=(n,t,m)=>saveFile(n,new Blob([t],{type:m}));
 /* --- trình chiếu và Zen --- */
 let pres=false,pi=0,pl=[],pv=null,pdn=null;
@@ -899,7 +913,7 @@ outTxt(nameOf()+'.svg',s+'</svg>','image/svg+xml')}
 async function unzip(buf,name){const v=new DataView(buf),u=new Uint8Array(buf);let e=u.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)return null;const n=v.getUint16(e+10,true);let p=v.getUint32(e+16,true);
 for(let i=0;i<n;i++){const me=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true),nm=new TextDecoder().decode(u.subarray(p+46,p+46+nl));
 if(nm===name){const st=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true),data=u.subarray(st,st+cs);if(me===0)return new TextDecoder().decode(data);return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}p+=46+nl+el+cl}return null}
-function loadTree(a){S.nodes=[];S.rels=[];S.bnd=[];delete S.po;delete S.ps;const r=build(a,null);S.nodes.filter(n=>n.p===r.id).forEach((t,i)=>setc(t,COL[(i+1)%COL.length]));sel=r.id;layout();center();render();pick(sel);save()}
+function loadTree(a){S.nodes=[];S.rels=[];S.bnd=[];delete S.po;delete S.ps;delete S.rd;const r=build(a,null);S.nodes.filter(n=>n.p===r.id).forEach((t,i)=>setc(t,COL[(i+1)%COL.length]));sel=r.id;layout();center();render();pick(sel);save()}
 const oTree=el=>[el.getAttribute('text')||el.getAttribute('TEXT')||'',...[...el.children].filter(c=>/^(outline|node)$/i.test(c.tagName)).map(oTree)];
 async function importFile(f){const nm=f.name.toLowerCase();try{
 if(/\.xmind$/.test(nm)){const j=await unzip(await f.arrayBuffer(),'content.json');if(!j){toast('Chỉ đọc được file .xmind bản mới (có content.json).');return}const cv=x=>[x.title||'',...((x.children&&x.children.attached)||[]).map(cv)];loadTree(cv(JSON.parse(j)[0].rootTopic));toast('Đã nhập XMind.')}
@@ -921,7 +935,7 @@ function addVer(nm){const a=vers();a.unshift({t:Date.now(),nm,n:S.nodes.length,d
 const _s8=save;save=function(){_s8();if(Date.now()-lv>6e5&&S.nodes.length>1){lv=Date.now();addVer('Tự động')}};
 function verPanel(){const a=vers();panel('<h3 style="margin:0 0 8px">Lịch sử phiên bản</h3><p style="margin:0 0 8px;opacity:.8">App tự lưu một phiên bản sau mỗi 10 phút chỉnh sửa (tối đa 12). Khôi phục sẽ lưu trạng thái hiện tại trước.</p><div id="vl"></div>');const box=$('#vl');if(!a.length){box.textContent='Chưa có phiên bản nào.';return}
 a.forEach((v,i)=>{const r=document.createElement('div');r.className='tr';const s=document.createElement('span');s.className='tt';s.textContent=new Date(v.t).toLocaleString('vi-VN')+' · '+v.nm+' · '+v.n+' nút';
-const b=document.createElement('button');b.textContent='Khôi phục';b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Bấm lại để chắc chắn';return}addVer('Trước khi khôi phục');const d=JSON.parse(v.d);S.nodes=d.nodes;pgReapply();S.rels=d.rels||[];S.bnd=d.bnd||[];S.po=d.po;S.ps=d.ps;S.es=d.es;S.ly=d.ly;S.fnt=d.fnt;nid=Math.max(nid,...S.nodes.map(n=>n.id));sel=R().id;theme(d.thm||'Mặc định');center();render();pick(sel);save();pn.classList.remove('on');toast('Đã khôi phục phiên bản.')};
+const b=document.createElement('button');b.textContent='Khôi phục';b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Bấm lại để chắc chắn';return}addVer('Trước khi khôi phục');const d=JSON.parse(v.d);S.nodes=d.nodes;pgReapply();S.rels=d.rels||[];S.bnd=d.bnd||[];S.po=d.po;S.ps=d.ps;S.rd=d.rd;S.es=d.es;S.ly=d.ly;S.fnt=d.fnt;nid=Math.max(nid,...S.nodes.map(n=>n.id));sel=R().id;theme(d.thm||'Mặc định');center();render();pick(sel);save();pn.classList.remove('on');toast('Đã khôi phục phiên bản.')};
 const x=document.createElement('button');x.textContent='Xóa';x.onclick=()=>{const l=vers();l.splice(i,1);try{VC=l;persist(VKf(),JSON.stringify(l))}catch(_){}verPanel()};r.append(s,b,x);box.appendChild(r)})}
 /* --- cử chỉ: bấm đúp sửa, nhấn giữ mở menu nút, 3 ngón hoàn tác --- */
 function editN(id){const el=nd.querySelector('.node[data-id="'+id+'"]');if(!el)return;const n=byId(id),s=el.lastElementChild;s.setAttribute('contenteditable','true');s.focus({preventScroll:true});getSelection().selectAllChildren(s);const t0=Date.now();
@@ -1241,7 +1255,7 @@ const _s10=save;save=function(){_s10();if(!window.__encLock){const m=LIB.find(x=
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&syn().auto)syncAll(true)});
 function synPanel(){const c=syn();panel('<h3 style="margin:0 0 6px">Đồng bộ đám mây</h3><p style="margin:0 0 8px;opacity:.8">Bước 1: dán Project URL và anon public key của Supabase vào hai ô bên dưới. Bước 2: bấm Đăng nhập bằng Google/Gmail. Nút Google chỉ hoạt động sau khi cấu hình Google Provider trong Supabase.</p><input id="sy1" placeholder="Project URL (https://xxxx.supabase.co)" style="width:100%"><input id="sy2" placeholder="Khóa anon public" style="width:100%;margin-top:8px"><div class="pr"><button id="syGoogle" style="flex:1 1 100%;background:#2f7f6f;color:white;border-color:#2f7f6f">Đăng nhập bằng Google / Gmail</button></div><p style="margin:7px 0 2px;opacity:.7;font-size:12px">Hoặc dùng email và mật khẩu riêng của ứng dụng:</p><div class="pr"><input id="sy3" type="email" placeholder="Email" style="flex:1 1 150px"><input id="sy4" type="password" placeholder="Mật khẩu ứng dụng" style="flex:1 1 150px"></div><div class="pr"><button id="sy5">Đăng nhập email</button><button id="sy6">Đăng ký email</button><button id="sy7">Đăng xuất</button></div><label style="display:block;margin-top:10px"><input type="checkbox" id="sy8"> Tự đồng bộ khi chỉnh sửa và khi mở app</label><div class="pr"><button id="sy9">Đồng bộ ngay</button></div><p id="syst" style="opacity:.85"></p><p id="syhelp" style="opacity:.7;font-size:12px;word-break:break-all"></p>');
 $('#sy1').value=c.url||'';$('#sy2').value=c.key||'';$('#sy3').value=c.email||'';$('#sy8').checked=!!c.auto;const st=()=>{const d=syn();$('#syst').textContent=d.token?'Đã đăng nhập: '+d.email+(d.last?' · đồng bộ lần cuối '+new Date(d.last).toLocaleString('vi-VN'):''):'Chưa đăng nhập.'};st();
-const showHelp=()=>{const u=cleanUrl($('#sy1').value);$('#syhelp').innerHTML='Khai báo trong Supabase (URL Configuration, cả Site URL và Redirect URLs):<br><b>'+appRedirect()+'</b>'+(u?'<br>Google Cloud, Authorized redirect URI:<br><b>'+u+'/auth/v1/callback</b>':'')+'<br>Phiên bản app: V27.1'};showHelp();$('#sy1').addEventListener('input',showHelp);
+const showHelp=()=>{const u=cleanUrl($('#sy1').value);$('#syhelp').innerHTML='Khai báo trong Supabase (URL Configuration, cả Site URL và Redirect URLs):<br><b>'+appRedirect()+'</b>'+(u?'<br>Google Cloud, Authorized redirect URI:<br><b>'+u+'/auth/v1/callback</b>':'')+'<br>Phiên bản app: V29'};showHelp();$('#sy1').addEventListener('input',showHelp);
 const save2=()=>{const u=cleanUrl($('#sy1').value),k=cleanKey($('#sy2').value);$('#sy1').value=u;$('#sy2').value=k;synSet({...syn(),url:u,key:k,auto:$('#sy8').checked})};
 const go=async k=>{save2();try{const ok=await sauth(k,$('#sy3').value.trim(),$('#sy4').value);$('#syst').textContent=ok?'Thành công.':'Đăng ký xong. Hãy xác nhận email rồi đăng nhập (hoặc tắt "Confirm email" trong Supabase).';if(ok){st();syncAll()}}catch(e){$('#syst').textContent=e.message}};
 $('#syGoogle').onclick=async()=>{save2();$('#syst').textContent='Đang kiểm tra Supabase…';try{await googleLogin()}catch(e){$('#syst').textContent=e.message;toast(e.message);if(!syn().url)$('#sy1').focus();else if(!syn().key)$('#sy2').focus()}};
@@ -1490,6 +1504,237 @@ addEventListener('resize',zbFit);addEventListener('orientationchange',zbFit);
 try{new ResizeObserver(zbFit).observe(vp)}catch(_){}
 const _dt=document.getElementById('dockToggle');if(_dt)_dt.addEventListener('click',()=>setTimeout(zbFit,350));
 setTimeout(fitZb,0);setTimeout(fitZb,800);
+
+/* ===== V28: đọc các ô đã chọn theo danh sách, đọc dưới nền ===== */
+(()=>{const s=document.createElement('style');s.textContent=
+'.rdb{position:absolute;bottom:-12px;right:-12px;min-width:24px;height:24px;border-radius:12px;background:#4cc9f0;color:#00222b;font:800 13px/24px system-ui;text-align:center;z-index:3;box-shadow:0 1px 4px #0006;pointer-events:none}.node.rdn{outline:3px solid #4cc9f0;outline-offset:5px}'+
+'#rdBar{position:fixed;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));z-index:130;display:none;gap:8px;align-items:center;background:var(--card);color:var(--fg);border:1px solid #4cc9f0;border-radius:16px;padding:8px 10px;box-shadow:0 6px 20px #0005;font:600 14px system-ui;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 16px)}#rdBar button{min-height:40px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);font:inherit;padding:0 10px}'+
+'#rdBox{border:1px solid var(--bd);border-radius:14px;padding:10px;margin:10px 0}#rdBox h3{margin:0 0 6px;font-size:16px}#rdBox .rdBtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#rdBox button{min-height:42px;border-radius:12px;padding:0 12px}#rdBox label{display:flex;gap:8px;align-items:center;margin:6px 0}'+
+'#rdList{max-height:210px;overflow:auto;margin:6px 0}.rdRow{display:flex;align-items:center;gap:6px;margin:3px 0}.rdRow span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.rdRow button{min-width:40px;min-height:36px;padding:0 8px}.rdRow.cur{background:#4cc9f022;border-radius:8px}.pres #rdBar{display:none!important}';document.head.appendChild(s)})();
+let rdPickOn=false,rdPickList=[],rdRef=null,rdRun=0,rdQ=[],rdIdx=0,rdParts=[],rdPi=0,rdPlaying=false,rdPaused=false,rdWd=0,rdAct=0,rdWake=null,rdKeep=null,rdLegacy=false,rdLegacyAct=0,rdLegacyIdle=15000;
+const rdNorm=s=>String(s||'').toLowerCase().replace(/[:：.,;!?…\s]+/g,' ').trim();
+const rdIds=()=>(S.rd||[]).filter(id=>byId(id));
+function rdDepth(n){let d=0;while(n&&n.p!=null){n=byId(n.p);d++}return d}
+function rdTreeOrder(ids){const set=new Set(ids),out=[];(function g(id){const n=byId(id);if(!n)return;if(set.has(id))out.push(id);kidsOf(id).forEach(k=>g(k.id))})(R().id);return out}
+function rdNowText(s){const e=$('#rdNow');if(e)e.textContent=s}
+
+/* --- chọn ô --- */
+function rdAddMany(ids){const cur=rdPickOn?rdPickList:(S.rd||[]).filter(id=>byId(id)),set=new Set(cur),add=rdTreeOrder(ids).filter(id=>!set.has(id));cur.push(...add);if(rdPickOn)rdPickList=cur;else{S.rd=cur;save()}return add.length}
+function rdAddSame(ref){const r=byId(ref);if(!r)return -1;const k=rdNorm(r.t);return rdAddMany(S.nodes.filter(n=>rdNorm(n.t)===k).map(n=>n.id))}
+function rdAddLevel(ref){const r=byId(ref);if(!r)return -1;const d=rdDepth(r);return rdAddMany(S.nodes.filter(n=>rdDepth(n)===d).map(n=>n.id))}
+function markRd(){nd.querySelectorAll('.node').forEach(e=>{const old=[...e.children].find(c=>c.classList&&c.classList.contains('rdb'));if(old)old.remove();const id=+e.dataset.id;
+ if(rdPickOn){const i=rdPickList.indexOf(id);if(i>=0){const s=document.createElement('span');s.className='rdb';s.textContent=i+1;e.appendChild(s)}}
+ e.classList.toggle('rdn',!!(rdPlaying&&rdQ[rdIdx]===id))})}
+const rdBar=document.createElement('div');rdBar.id='rdBar';rdBar.innerHTML='<span id="rdN"></span><button id="rdSameB">＋ Cùng tên</button><button id="rdLvlB">＋ Cùng cấp</button><button id="rdDone">✔ Xong</button><button id="rdCancel">Hủy</button>';document.body.appendChild(rdBar);
+function rdBarUi(){$('#rdN').textContent='Đã chọn '+rdPickList.length+' ô';const r=byId(rdRef!=null?rdRef:sel);$('#rdSameB').textContent=r?'＋ Cùng tên «'+shT(r.t)+'»':'＋ Cùng tên'}
+function rdPickStart(){relFrom=null;if(cutOn)cutExit();if(poSeq)poCancel(true);if(rpId!=null)parEnd();relUi();
+ rdPickList=rdIds().slice();rdPickOn=true;rdRef=null;$('#readPanel').classList.remove('open');rdBar.style.display='flex';rdBarUi();markRd();toast('Chạm các ô muốn đọc theo thứ tự. Chạm lại để bỏ. Bấm Xong khi đủ.')}
+function rdPickEnd(save_){if(save_){S.rd=rdPickList.slice();save()}rdPickOn=false;rdBar.style.display='none';markRd();$('#readPanel').classList.add('open');rdRender()}
+nd.addEventListener('pointerdown',e=>{if(!rdPickOn)return;const el=e.target.closest('.node');if(!el)return;e.stopPropagation();e.preventDefault();const id=+el.dataset.id,i=rdPickList.indexOf(id);if(i>=0)rdPickList.splice(i,1);else rdPickList.push(id);rdRef=id;markRd();rdBarUi()},true);
+$('#rdSameB').onclick=()=>{const n=rdAddSame(rdRef!=null?rdRef:sel);markRd();rdBarUi();toast(n<0?'Hãy chạm một ô trước.':'Đã thêm '+n+' ô cùng tên.')};
+$('#rdLvlB').onclick=()=>{const n=rdAddLevel(rdRef!=null?rdRef:sel);markRd();rdBarUi();toast(n<0?'Hãy chạm một ô trước.':'Đã thêm '+n+' ô cùng cấp.')};
+$('#rdDone').onclick=()=>rdPickEnd(true);$('#rdCancel').onclick=()=>rdPickEnd(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&rdPickOn)rdPickEnd(false)},true);
+
+/* --- danh sách trong bảng --- */
+function rdMove(id,d){const a=rdIds(),i=a.indexOf(id),j=i+d;if(i<0||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];S.rd=a;save();rdRender()}
+function rdRender(){const box=$('#rdList');if(!box)return;const ids=rdIds();
+ box.innerHTML=ids.length?ids.map((id,i)=>{const n=byId(id),p=n.p!=null?byId(n.p):null;return '<div class="rdRow'+(rdPlaying&&rdQ[rdIdx]===id?' cur':'')+'"><b>'+(i+1)+'.</b><span>'+esc(shT(n.t))+(p?' <small style="opacity:.6">— '+esc(shT(p.t))+'</small>':'')+'</span><button data-rdup="'+id+'" '+(i?'':'disabled')+' aria-label="Lên">▲</button><button data-rddn="'+id+'" '+(i<ids.length-1?'':'disabled')+' aria-label="Xuống">▼</button><button data-rdx="'+id+'" aria-label="Bỏ">✕</button></div>'}).join(''):'<p class="readHelp">Chưa có ô nào. Bấm “Chọn ô trên sơ đồ”, hoặc chọn một ô rồi bấm “Thêm các ô cùng tên”.</p>';
+ box.querySelectorAll('[data-rdup]').forEach(b=>b.onclick=()=>rdMove(+b.dataset.rdup,-1));
+ box.querySelectorAll('[data-rddn]').forEach(b=>b.onclick=()=>rdMove(+b.dataset.rddn,1));
+ box.querySelectorAll('[data-rdx]').forEach(b=>b.onclick=()=>{S.rd=rdIds().filter(x=>x!==+b.dataset.rdx);save();rdRender()});
+ const pb=$('#rdPauseB');if(pb)pb.textContent=rdPaused?'⏵ Đọc tiếp':'⏸ Tạm dừng'}
+$('#rdPick').onclick=rdPickStart;
+$('#rdSame').onclick=()=>{const n=rdAddSame(sel);rdRender();rdNowText(n<0?'Hãy chọn một ô trên sơ đồ trước.':'Đã thêm '+n+' ô cùng tên.')};
+$('#rdLvl').onclick=()=>{const n=rdAddLevel(sel);rdRender();rdNowText(n<0?'Hãy chọn một ô trên sơ đồ trước.':'Đã thêm '+n+' ô cùng cấp.')};
+$('#rdClear').onclick=()=>{if(!rdIds().length)return;if(!confirm('Xóa toàn bộ danh sách ô đọc?'))return;delete S.rd;save();rdRender();rdNowText('Đã xóa danh sách.')};
+const RDO='somo-rd-opts';
+function rdOptsSave(){try{localStorage.setItem(RDO,JSON.stringify({rdKids:$('#rdKids').checked,rdPar:$('#rdPar').checked,rdLoop:$('#rdLoop').checked,rdWake:$('#rdWake').checked,gap:$('#rdGap').value}))}catch(_){}}
+try{const o=JSON.parse(localStorage.getItem(RDO)||'{}');['rdKids','rdPar','rdLoop','rdWake'].forEach(k=>{if(k in o)$('#'+k).checked=!!o[k]});if(o.gap)$('#rdGap').value=o.gap}catch(_){}
+['rdKids','rdPar','rdLoop','rdWake','rdGap'].forEach(k=>$('#'+k).addEventListener('change',rdOptsSave));
+$('#readFab').addEventListener('click',rdRender);
+
+/* --- giọng đọc theo danh sách --- */
+function rdText(n){const clean=s=>String(s||'').replace(/\n+/g,'. ').replace(/\s+/g,' ').trim(),arr=[];
+ if($('#rdPar').checked&&n.p!=null){const p=byId(n.p);if(p&&clean(p.t))arr.push(clean(p.t))}
+ arr.push(clean(n.t));
+ if($('#rdKids').checked)(function g(id){kidsOf(id).forEach(k=>{if(clean(k.t))arr.push(clean(k.t));g(k.id)})})(n.id);
+ return arr.filter(Boolean).map(x=>/[.!?…]$/.test(x)?x:x+'.').join(' ')}
+function rdMakeParts(text){const out=[],ss=String(text).match(/[^.!?。！？…]+(?:[.!?。！？…]+[”’"')\]]*|$)/g)||[String(text)];
+ for(const s0 of ss){const q=s0.trim();if(!q)continue;if(q.length<=180)out.push(q);else{let buf='';for(const w of q.split(/(\s+)/)){if((buf+w).length>150&&buf.trim()){out.push(buf.trim());buf=''}buf+=w}if(buf.trim())out.push(buf.trim())}}return out}
+function rdVoice(){try{return speechSynthesis.getVoices().find(v=>/^vi([-_]|$)/i.test(v.lang))||null}catch(_){return null}}
+function rdSpeak(id){if(id!==rdRun||!rdPlaying||rdPaused)return;
+ if(rdPi>=rdParts.length){rdItemDone(id);return}
+ const u=new SpeechSynthesisUtterance(rdParts[rdPi]);u.lang='vi-VN';u.rate=Number(($('#readRate')||{}).value)||1;u.pitch=1;const v=rdVoice();if(v)u.voice=v;
+ let fin=false;const adv=()=>{if(fin||id!==rdRun)return;fin=true;clearTimeout(rdWd);rdAct=Date.now();rdPi++;setTimeout(()=>rdSpeak(id),120)};
+ u.onstart=()=>{rdAct=Date.now()};u.onend=adv;u.onerror=e=>{if(id!==rdRun)return;if(e&&(e.error==='canceled'||e.error==='interrupted'))return;adv()};
+ clearTimeout(rdWd);rdWd=setTimeout(()=>{if(!fin&&id===rdRun){try{speechSynthesis.cancel()}catch(_){}adv()}},30000);
+ rdAct=Date.now();try{speechSynthesis.speak(u)}catch(_){adv()}}
+function rdItemDone(id){if(id!==rdRun)return;rdIdx++;
+ if(rdIdx>=rdQ.length){if($('#rdLoop').checked){rdQ=rdIds();rdIdx=0;if(!rdQ.length){rdFinish();return}}else{rdFinish();return}}
+ const gap=(Number($('#rdGap').value)||0)*1000;setTimeout(()=>rdPlayItem(id),gap)}
+function rdPlayItem(id){if(id!==rdRun||!rdPlaying)return;let n=null;while(rdIdx<rdQ.length&&!(n=byId(rdQ[rdIdx])))rdIdx++;
+ if(!n){rdFinish();return}
+ rdParts=rdMakeParts(rdText(n));rdPi=0;rdNowText('Đang đọc ô '+(rdIdx+1)+'/'+rdQ.length+': '+shT(n.t));rdMs();markRd();rdRender();
+ if(!rdParts.length){rdItemDone(id);return}rdSpeak(id)}
+function rdFinish(){const n=rdQ.length;rdStop(false,'Đã đọc hết '+n+' ô.')}
+function rdStart(){const ids=rdIds();if(!ids.length){rdNowText('Chưa chọn ô nào. Bấm “Chọn ô trên sơ đồ”.');return}
+ try{$('#readStop').click()}catch(_){}rdLegacy=false;
+ rdQ=ids;rdIdx=0;rdPlaying=true;rdPaused=false;const id=++rdRun;rdKeepOn();rdMsInit(false);rdWakeOn();
+ try{speechSynthesis.cancel()}catch(_){}setTimeout(()=>rdPlayItem(id),150)}
+function rdPause(){if(!rdPlaying||rdPaused)return;rdPaused=true;clearTimeout(rdWd);try{speechSynthesis.cancel()}catch(_){}rdMs();rdRender();rdNowText('Đã tạm dừng ở ô '+(rdIdx+1)+'/'+rdQ.length+'.')}
+function rdResume(){if(!rdPlaying||!rdPaused)return;rdPaused=false;rdMs();rdRender();const id=rdRun;rdNowText('Đang đọc tiếp ô '+(rdIdx+1)+'/'+rdQ.length+'.');setTimeout(()=>rdSpeak(id),150)}
+function rdJump(d){if(!rdPlaying)return;const id=++rdRun;rdPaused=false;clearTimeout(rdWd);try{speechSynthesis.cancel()}catch(_){}rdIdx=Math.max(0,Math.min(rdQ.length-1,rdIdx+d));setTimeout(()=>rdPlayItem(id),150)}
+function rdStop(silent,msg){const was=rdPlaying;rdRun++;rdPlaying=false;rdPaused=false;clearTimeout(rdWd);if(!silent&&was){try{speechSynthesis.cancel()}catch(_){}}
+ if(!rdLegacy)rdKeepOff();rdWakeOff();rdMsClear();markRd();rdRender();if(msg||was)rdNowText(msg||'Đã dừng.')}
+$('#rdPlay').onclick=rdStart;$('#rdStopB').onclick=()=>rdStop(false,'Đã dừng.');$('#rdPrev').onclick=()=>rdJump(-1);$('#rdNext').onclick=()=>rdJump(1);
+$('#rdPauseB').onclick=()=>{if(rdPaused)rdResume();else rdPause()};
+['readStart','readResume','mapReadAll','mapReadSelected'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{if(rdPlaying)rdStop(true,'Đã dừng danh sách ô để đọc nội dung khác.');rdLegacyOn()})});
+{const b=document.getElementById('readStop');if(b)b.addEventListener('click',()=>{rdLegacy=false;if(!rdPlaying){rdKeepOff();rdMsClear()}})}
+
+/* --- đọc dưới nền: âm thanh im lặng + điều khiển màn hình khóa + giữ màn hình + tự nối lại --- */
+function rdWavBlob(){const sr=8000,n=sr,buf=new ArrayBuffer(44+n*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)v.setInt16(44+i*2,(i%2?1:-1),true);return new Blob([buf],{type:'audio/wav'})}
+function rdKeepOn(){try{if(!rdKeep){rdKeep=document.createElement('audio');rdKeep.loop=true;rdKeep.setAttribute('playsinline','');rdKeep.src=URL.createObjectURL(rdWavBlob());rdKeep.style.display='none';document.body.appendChild(rdKeep)}const p=rdKeep.play();if(p&&p.catch)p.catch(()=>{})}catch(_){}}
+function rdKeepOff(){try{if(rdKeep)rdKeep.pause()}catch(_){}}
+function rdMs(){const ms=navigator.mediaSession;if(!ms)return;try{const n=rdQ[rdIdx]?byId(rdQ[rdIdx]):null;ms.metadata=new MediaMetadata({title:n?String(n.t).replace(/\s+/g,' ').slice(0,80):'SoMo Tư Duy',artist:'Ô '+(rdIdx+1)+'/'+rdQ.length,album:'SoMo Tư Duy · Đọc ô đã chọn'});ms.playbackState=rdPaused?'paused':'playing'}catch(_){}}
+function rdMsInit(legacy){const ms=navigator.mediaSession;if(!ms)return;const set=(a,f)=>{try{ms.setActionHandler(a,f)}catch(_){}};
+ if(legacy){set('play',()=>{const b=document.getElementById('readResume');if(b)b.click()});set('pause',()=>{const b=document.getElementById('readPause');if(b)b.click()});set('stop',()=>{const b=document.getElementById('readStop');if(b)b.click()});set('nexttrack',null);set('previoustrack',null)}
+ else{set('play',rdResume);set('pause',rdPause);set('nexttrack',()=>rdJump(1));set('previoustrack',()=>rdJump(-1));set('stop',()=>rdStop(false,'Đã dừng.'))}}
+function rdMsClear(){const ms=navigator.mediaSession;if(!ms)return;try{ms.playbackState='none'}catch(_){}}
+function rdLegacyOn(){if(rdPlaying)return;rdLegacy=true;rdLegacyAct=Date.now();rdKeepOn();rdMsInit(true);const ms=navigator.mediaSession;if(ms){try{ms.metadata=new MediaMetadata({title:'Đang đọc nội dung',artist:'SoMo Tư Duy',album:'Đọc / Ghi văn bản'});ms.playbackState='playing'}catch(_){}}}
+async function rdWakeOn(){try{if($('#rdWake').checked&&navigator.wakeLock&&!rdWake){rdWake=await navigator.wakeLock.request('screen');if(rdWake&&rdWake.addEventListener)rdWake.addEventListener('release',()=>{rdWake=null})}}catch(_){}}
+function rdWakeOff(){try{if(rdWake){rdWake.release();rdWake=null}}catch(_){rdWake=null}}
+function rdRecover(){if(!rdPlaying||rdPaused)return;let sp=false;try{sp=speechSynthesis.speaking||speechSynthesis.pending}catch(_){}
+ if(!sp){const id=++rdRun;clearTimeout(rdWd);try{speechSynthesis.cancel()}catch(_){}setTimeout(()=>rdSpeak(id),150)}}
+document.addEventListener('visibilitychange',()=>{if(rdPlaying&&!document.hidden){rdWakeOn();rdRecover()}});
+setInterval(()=>{
+ if(rdPlaying&&!rdPaused&&Date.now()-rdAct>5000)rdRecover();
+ if(rdLegacy&&!rdPlaying){let sp=false;try{sp=speechSynthesis.speaking||speechSynthesis.pending}catch(_){}if(sp)rdLegacyAct=Date.now();else if(Date.now()-rdLegacyAct>rdLegacyIdle){rdLegacy=false;rdKeepOff();rdMsClear()}}
+},3000);
+const _r28=render;render=function(){_r28();markRd()};
+rdRender();
+
+/* ===== V29: cổng học – phải học vài flashcard rồi mới vào được app (tham khảo WordBit) ===== */
+(()=>{const s=document.createElement('style');s.textContent=
+'#gate{position:fixed;inset:0;z-index:400;display:none;flex-direction:column;background:var(--bg,#101614);color:var(--fg,#fff);padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));font-family:system-ui;overflow:hidden}'+
+'#gate .gtop{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px;opacity:.9}#gate .gbar{height:6px;border-radius:3px;background:#ffffff22;margin:10px 0}#gate .gbar i{display:block;height:100%;border-radius:3px;background:#2f7f6f;width:0;transition:width .25s}#gate .gmap{font-size:12px;opacity:.6;margin-bottom:6px;overflow-wrap:anywhere}'+
+'#gate .gcard{flex:1 1 auto;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px;border:1px solid var(--bd,#2a3a36);border-radius:20px;background:var(--card,#18221f);cursor:pointer;user-select:none;touch-action:pan-y}'+
+'#gate h2{font-size:clamp(20px,5.2vw,30px);line-height:1.3;margin:0 0 10px;overflow-wrap:anywhere}#gate .gans{font-size:clamp(16px,4.2vw,22px);line-height:1.4;margin-top:6px;overflow-wrap:anywhere}#gate .gans ul{text-align:left;padding-left:22px;margin:6px 0}#gate .gblank{border-bottom:3px solid #2f7f6f;padding:0 1.2em}'+
+'#gate .ghint{font-size:13px;opacity:.65;margin:10px 0 4px;text-align:center}#gate .gbtns,#gate .gfoot{display:flex;gap:8px;margin:10px 0}#gate button{flex:1 1 0;min-height:52px;border-radius:14px;border:1px solid var(--bd,#2a3a36);background:var(--card,#18221f);color:inherit;font:700 16px system-ui;padding:0 8px}'+
+'#gate .gbtns [data-g="0"]{background:#d1495b;color:#fff;border-color:#d1495b}#gate .gbtns [data-g="3"]{background:#2f7f6f;color:#fff;border-color:#2f7f6f}#gate .gfoot button{font-weight:600;font-size:14px;opacity:.85}'+
+'#gate .gdone{margin:auto;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;max-width:420px}#gate .gdone button{width:100%}body.gating{overflow:hidden}.gl{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:8px 0}';document.head.appendChild(s)})();
+const GK='somo-gate';
+function gateCfg(){let c={};try{c=JSON.parse(localStorage.getItem(GK)||'{}')}catch(_){}return Object.assign({on:false,n:5,when:'every',src:'cur',skip:'hold',last:0,shown:0,days:[]},c)}
+function gateSave(c){try{localStorage.setItem(GK,JSON.stringify(c))}catch(_){}}
+const ymd=(tm)=>{const d=new Date(tm==null?Date.now():tm),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
+function gateStreak(days){const s=new Set(days||[]),d=new Date();let n=0;while(s.has(ymd(d.getTime()))){n++;d.setDate(d.getDate()-1)}return n}
+let gateState=null,gateHiddenAt=0,gateHold=5000,gateTimer=null;
+const gateEl=document.createElement('div');gateEl.id='gate';gateEl.setAttribute('role','dialog');gateEl.setAttribute('aria-label','Học flashcard trước khi dùng');document.body.appendChild(gateEl);
+
+/* --- tạo bộ thẻ: ưu tiên thẻ sai, thẻ quá hạn, rồi thẻ mới; có thể lấy từ mọi sơ đồ --- */
+function gateFace(n,kk,c){const E=esc;
+ if(c&&c.kind==='qa')return{f:'<h2>'+E(c.q)+'</h2>',b:'<p>'+E(c.a)+'</p>',say:c.q+'. '+c.a};
+ if(c&&c.kind==='cz'){const parts=c.t.split(/(\{\{[^{}]+\}\})/),isB=s=>/^\{\{[^{}]+\}\}$/.test(s);
+  return{f:'<h2 id="gcf" style="font-weight:600">'+parts.map(s=>isB(s)?'<span class="gblank">…</span>':E(s)).join('')+'</h2>',b:'<p>'+parts.map(s=>isB(s)?'<b style="color:#2f7f6f">'+E(s.slice(2,-2))+'</b>':E(s)).join('')+'</p>',say:c.t.replace(/\{\{|\}\}/g,''),hideF:true}}
+ return{f:'<h2>«'+E(n.t)+'» gồm những gì?</h2>',b:'<ul>'+kk.map(k=>'<li>'+E(k.t)+'</li>').join('')+'</ul>',say:n.t+'. '+kk.map(k=>k.t).join('. ')}}
+function gateMaps(c){const out=[],cur=LIB.find(m=>m.key===KEY);
+ if(!window.__encLock)out.push({key:KEY,name:cur?cur.name:'Sơ đồ',nodes:S.nodes,pg:pgGet(KEY),cur:true});
+ if(c.src==='all')for(const m of LIB){if(m.key===KEY)continue;let raw=null,d=null;try{raw=localStorage.getItem(m.key)}catch(_){}
+  if(!raw||raw.startsWith('ENC1:'))continue;try{d=JSON.parse(raw)}catch(_){continue}if(!d||!Array.isArray(d.nodes))continue;out.push({key:m.key,name:m.name,nodes:d.nodes,pg:pgGet(m.key),cur:false})}
+ return out}
+function gateCards(map){const kids={},cs=[];map.nodes.forEach(n=>{if(n.p!=null)(kids[n.p]=kids[n.p]||[]).push(n)});
+ for(const n of map.nodes){const c=custom(n),kk=kids[n.id]||[];if(!c&&!kk.length)continue;const e=map.pg&&map.pg.c[n.id];let box,due,wrong,known;
+  if(!map.cur&&e){box=e[0];due=e[1];wrong=!!e[2];known=true}else{box=n.box;due=n.due;wrong=!!n.wrong;known=n.box!==undefined||!!n.due||!!n.wrong}
+  cs.push({mk:map.key,mname:map.name,cur:map.cur,id:n.id,box:box||0,due:due||0,wrong:!!wrong,known,face:gateFace(n,kk,c)})}
+ return cs}
+function gateDeck(c){const now=Date.now();let pool=[];for(const m of gateMaps(c))pool=pool.concat(gateCards(m));
+ const rank=x=>x.wrong?0:(x.known&&x.due<=now?1:(!x.known?2:3));
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ pool.sort((a,b)=>{const ra=rank(a),rb=rank(b);if(ra!==rb)return ra-rb;return(ra===1||ra===3)?a.due-b.due:0});
+ return pool.slice(0,Math.max(1,c.n||5))}
+function gateApply(x,k){const now=Date.now(),b0=x.box||0;let b,due;
+ if(k===0){b=0;due=now}else if(k===1){b=Math.max(1,b0);due=now+Math.max(1,DAYS[b]/2)*864e5}else if(k===2){b=Math.min(5,b0+1);due=now+DAYS[b]*864e5}else{b=Math.min(5,b0+2);due=now+DAYS[b]*864e5}
+ x.box=b;x.due=due;x.wrong=k===0;
+ if(x.cur){const n=byId(x.id);if(n){n.box=b;n.due=due;n.wrong=k===0}lg(k>0,'fc');saveStudy()}
+ else{const d=pgGet(x.mk)||{c:{},lg:[],u:0};d.c[x.id]=[b,due,k===0?1:0,now];d.lg.push({t:now,ok:k>0?1:0,m:'fc'});d.lg=d.lg.slice(-500);d.u=now;pgSet(x.mk,d);try{syncSoon()}catch(_){}}}
+
+/* --- màn hình học --- */
+function gateOpen(reason,force){const c=gateCfg(),deck=gateDeck(c);
+ if(!deck.length){if(force)toast('Chưa có thẻ nào để học. Hãy tạo thẻ: nút có nhánh con, hoặc nút dạng «Câu hỏi :: đáp án».');return false}
+ try{$('#readStop').click()}catch(_){}
+ gateState={q:deck.slice(),total:deck.length,i:0,first:new Set(),again:new Set(),ok:0,reason,shown:false};
+ gateEl.style.display='flex';document.body.classList.add('gating');gateStep();return true}
+function gateStep(){const s=gateState;if(!s)return;if(s.i>=s.q.length)return gateDone();
+ const x=s.q[s.i],c=gateCfg(),f=x.face,rev=!!s.shown,done=s.first.size;
+ gateEl.innerHTML='<div class="gtop"><span>🚪 Học trước khi dùng</span><span id="gProg">'+Math.min(done+(s.first.has(x.mk+'|'+x.id)?0:1),s.total)+'/'+s.total+(s.again.has(x.mk+'|'+x.id)?' · ôn lại':'')+'</span></div><div class="gbar"><i style="width:'+Math.round(done/s.total*100)+'%"></i></div><div class="gmap">'+esc(x.mname||'')+'</div>'+
+  '<div class="gcard" id="gCard">'+f.f+'<div class="gans" id="gAns" hidden>'+f.b+'</div></div><div class="ghint" id="gHint">Chạm thẻ hoặc bấm Space để xem đáp án · vuốt phải = Nhớ, vuốt trái = Quên · phím 1–4</div>'+
+  '<div class="gbtns" id="gBtns" hidden><button data-g="0">Quên (1)</button><button data-g="1">Khó (2)</button><button data-g="2">Nhớ (3)</button><button data-g="3">Dễ (4)</button></div>'+
+  '<div class="gfoot"><button id="gSay" aria-label="Đọc to">🔊 Đọc</button><button id="gShow">Hiện đáp án</button>'+(c.skip==='strict'?'':'<button id="gSkip">Bỏ qua (giữ '+Math.round(gateHold/1000)+' giây)</button>')+'</div>';
+ if(rev)gateReveal(true)}
+function gateReveal(quiet){const s=gateState;if(!s)return;const a=$('#gAns');if(!a)return;s.shown=true;a.hidden=false;if(!quiet)a.classList.add('flip');const cf=$('#gcf');if(cf)cf.hidden=true;$('#gBtns').hidden=false;$('#gShow').hidden=true;$('#gHint').hidden=true}
+function gateGrade(k){const s=gateState;if(!s||!s.shown)return;const x=s.q[s.i],id=x.mk+'|'+x.id;s.shown=false;
+ gateApply(x,k);if(!s.first.has(id)){s.first.add(id);if(k>0)s.ok++}
+ if(k===0&&!s.again.has(id)){s.again.add(id);s.q.push(x)}
+ s.i++;gateStep()}
+function gateDone(){const s=gateState,c=gateCfg(),now=Date.now();c.last=now;c.shown=now;c.days=[...new Set([...(c.days||[]),ymd(now)])].sort().slice(-120);gateSave(c);const st=gateStreak(c.days);
+ gateEl.innerHTML='<div class="gdone"><div style="font-size:56px">✅</div><h2>Xong! Vào SoMo thôi</h2><p>Bạn vừa học '+s.total+' thẻ · nhớ ngay lần đầu '+s.ok+'/'+s.total+(st>1?' · 🔥 chuỗi '+st+' ngày':'')+'</p><button id="gGo">Vào SoMo</button></div>';
+ $('#gGo').onclick=()=>gateClose();clearTimeout(gateTimer);gateTimer=setTimeout(gateClose,2200)}
+function gateClose(){clearTimeout(gateTimer);const s=gateState;gateState=null;gateEl.style.display='none';gateEl.innerHTML='';document.body.classList.remove('gating');
+ try{speechSynthesis.cancel()}catch(_){}
+ if(s&&s.reason==='url'){try{const u=new URL(location.href);u.searchParams.delete('hoc');history.replaceState({},document.title,u.pathname+u.search+u.hash.replace(/^#hoc$/,''))}catch(_){}}
+ try{render();updDue();rdRender()}catch(_){}}
+function gateSkipNow(){const c=gateCfg();c.shown=Date.now();gateSave(c);const r=gateState&&gateState.reason;gateClose();toast('Đã bỏ qua cổng học lần này.')}
+gateEl.addEventListener('click',e=>{if(!gateState)return;const b=e.target.closest('[data-g]');if(b){gateGrade(+b.dataset.g);return}
+ if(e.target.closest('#gShow')||e.target.closest('#gCard')){gateReveal();return}
+ if(e.target.closest('#gSay')){const x=gateState.q[gateState.i];try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(gateState.shown?x.face.say:x.face.say.split('. ')[0]);u.lang='vi-VN';const v=rdVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(_){}}});
+let gateX=null;
+gateEl.addEventListener('touchstart',e=>{if(e.target.closest('#gCard'))gateX=e.touches[0].clientX},{passive:true});
+gateEl.addEventListener('touchend',e=>{if(gateX==null||!gateState)return;const dx=e.changedTouches[0].clientX-gateX;gateX=null;if(Math.abs(dx)>70){if(!gateState.shown)gateReveal();else gateGrade(dx>0?2:0)}},{passive:true});
+{let h=null,iv=null;const stop=()=>{clearTimeout(h);clearInterval(iv);h=iv=null;const b=$('#gSkip');if(b)b.textContent='Bỏ qua (giữ '+Math.round(gateHold/1000)+' giây)'};
+ gateEl.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('#gSkip');if(!b||h)return;const t0=Date.now();iv=setInterval(()=>{const r=Math.max(0,Math.ceil((gateHold-(Date.now()-t0))/1000));b.textContent='Giữ thêm '+r+' giây…'},200);h=setTimeout(()=>{stop();gateSkipNow()},gateHold)});
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>gateEl.addEventListener(ev,e=>{if(h&&(!e.target.closest||e.target.closest('#gSkip')||ev!=='pointerleave'))stop()}))}
+/* khi cổng đang mở, phím tắt của sơ đồ phía sau bị chặn */
+addEventListener('keydown',e=>{if(!gateState)return;if(e.ctrlKey||e.metaKey||e.altKey||/^F\d+$/.test(e.key))return;
+ e.stopImmediatePropagation();
+ if(e.key==='Tab')return;e.preventDefault();
+ if(e.key===' '||e.key==='Enter'){if(!gateState.shown)gateReveal();return}
+ if(gateState.shown){if('1234'.includes(e.key)&&e.key.length===1)gateGrade(+e.key-1);else if(e.key==='ArrowLeft')gateGrade(0);else if(e.key==='ArrowRight')gateGrade(2)}},true);
+
+/* --- khi nào hiện cổng --- */
+function gateShould(reason){const c=gateCfg();if(!c.on||gateState)return false;const now=Date.now();
+ if(now-(c.shown||0)<120000)return false;
+ if(c.when==='daily')return ymd(c.last||0)!==ymd(now)||!c.last;
+ if(reason==='load')return c.when==='every'?true:(now-(c.last||0)>=15*60000);
+ const away=now-(gateHiddenAt||now);
+ return c.when==='every'?away>=60000:(away>=15*60000&&now-(c.last||0)>=15*60000)}
+const gateBootQs=window.__bootQs||'',gateBootHash=window.__bootHash||'';   /* địa chỉ lúc vừa mở app, ghi từ dòng đầu chương trình (đăng nhập Google xóa ?code= rất sớm) */
+function gateAuto(reason){if(gateState)return;const qs=gateBootQs;
+ if(reason==='load'&&(new URLSearchParams(qs).get('hoc')||gateBootHash==='#hoc')){gateOpen('url',true);return}
+ if(reason==='load'&&/[?&](code|error|error_description)=/.test(qs))return;
+ if(gateShould(reason))gateOpen(reason,false)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)gateHiddenAt=Date.now();else gateAuto('resume')});
+
+/* --- cài đặt --- */
+function gateSettings(){const c=gateCfg(),base=location.origin+location.pathname.replace(/index\.html$/i,'')+'index.html?hoc=1';
+ panel('<h3 style="margin:0 0 6px">🚪 Cổng học khi mở app</h3><p style="margin:0 0 8px;opacity:.85">Mỗi lần mở SoMo, bạn phải học xong vài thẻ rồi mới vào được sơ đồ (tham khảo WordBit).</p>'+
+  '<label class="gl"><span>Bật cổng học</span><input type="checkbox" id="gOn" style="width:24px;height:24px"'+(c.on?' checked':'')+'></label>'+
+  '<label class="gl"><span>Số thẻ mỗi lần</span><select id="gN">'+[3,4,5,6,7,8,10].map(v=>'<option value="'+v+'"'+(c.n===v?' selected':'')+'>'+v+' thẻ</option>').join('')+'</select></label>'+
+  '<label class="gl"><span>Khi nào hiện</span><select id="gWhen"><option value="every">Mỗi lần mở app (rời app ≥ 1 phút)</option><option value="15m">Sau khi rời app ≥ 15 phút</option><option value="daily">Mỗi ngày 1 lần</option></select></label>'+
+  '<label class="gl"><span>Nguồn thẻ</span><select id="gSrc"><option value="cur">Sơ đồ đang mở</option><option value="all">Tất cả sơ đồ</option></select></label>'+
+  '<label class="gl"><span>Bỏ qua</span><select id="gSk"><option value="hold">Cho phép (giữ nút 5 giây)</option><option value="strict">Nghiêm: không cho bỏ qua</option></select></label>'+
+  '<div class="pr"><button id="gTry">▶ Học thử ngay</button></div>'+
+  '<p style="margin:12px 0 4px;opacity:.85"><b>Chuỗi học:</b> '+gateStreak(c.days)+' ngày liên tiếp.</p>'+
+  '<p style="margin:10px 0 4px;font-size:13px;opacity:.8">Lưu ý: web app không thể hiện trên màn hình khóa hay chặn việc mở khóa điện thoại như WordBit (app Android gốc). Cổng này hiện ngay khi bạn mở SoMo. Muốn ép học ngay sau khi mở khóa máy: dùng app tự động hóa (MacroDroid, Tasker…) tạo quy tắc “khi mở khóa màn hình → mở địa chỉ dưới đây”, hoặc nhấn giữ biểu tượng SoMo → “Học flashcard” (nếu máy hỗ trợ).</p>'+
+  '<div class="pr"><input id="gUrl" readonly value="'+esc(base)+'" style="flex:1 1 220px"><button id="gCopy">Sao chép</button></div>');
+ $('#gWhen').value=c.when;$('#gSrc').value=c.src;$('#gSk').value=c.skip;
+ const sv=()=>{const k=gateCfg();k.on=$('#gOn').checked;k.n=+$('#gN').value;k.when=$('#gWhen').value;k.src=$('#gSrc').value;k.skip=$('#gSk').value;gateSave(k)};
+ ['gOn','gN','gWhen','gSrc','gSk'].forEach(id=>$('#'+id).addEventListener('change',sv));
+ $('#gTry').onclick=()=>{sv();pn.classList.remove('on');gateOpen('test',true)};
+ $('#gCopy').onclick=async()=>{try{await navigator.clipboard.writeText(base);toast('Đã sao chép địa chỉ.')}catch(_){$('#gUrl').select();toast('Hãy chọn và sao chép địa chỉ thủ công.')}}}
+$('#gt').onclick=gateSettings;Object.assign(ACT,{gate:gateSettings});
+setTimeout(()=>gateAuto('load'),400);
 </script>
 
 
